@@ -12,10 +12,30 @@ const app = express();
 const server = http.createServer(app);
 
 // Middlewares
-app.use(cors({
-  origin: ['http://localhost:3000','https://ridex-brown.vercel.app', 'http://localhost:3001', process.env.CLIENT_URL],
-  credentials: true,
-}));
+// app.use(cors({
+//   origin: ['http://localhost:3000','https://ridex-brown.vercel.app', 'http://localhost:3001', process.env.CLIENT_URL],
+//   credentials: true,
+// }));
+
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:3001',
+  'https://ridex-brown.vercel.app',
+  process.env.CLIENT_URL,
+];
+
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", allowedOrigins.includes(req.headers.origin) ? req.headers.origin : "*");
+  res.header("Access-Control-Allow-Methods", "GET,HEAD,OPTIONS,POST,PUT,DELETE");
+  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
+  res.header("Access-Control-Allow-Credentials", "true");
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200);
+  }
+  next();
+});
+// ---------------------------
 
 // Body parser with increased limit for image uploads (must be before routes)
 app.use(express.json({ limit: "100mb" }));

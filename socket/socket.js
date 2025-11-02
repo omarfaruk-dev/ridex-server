@@ -7,7 +7,7 @@ let io = null;
 function initSocket(server) {
   io = new Server(server, {
     cors: {
-      origin: process.env.CLIENT_URL || "http://localhost:3000",
+      origin: ['http://localhost:3000','https://ridex-brown.vercel.app', 'http://localhost:3001', process.env.CLIENT_URL],
       methods: ["GET", "POST"]
     }
   });
